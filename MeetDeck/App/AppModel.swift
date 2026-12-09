@@ -69,7 +69,7 @@ final class AppModel {
         }
         let nc = NotificationCenter.default
         observers.append(nc.addObserver(forName: .EKEventStoreChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { Task { await self?.refreshMeetings() } }
+            Task { @MainActor in await self?.refreshMeetings() }
         })
         #if os(macOS)
         observers.append(nc.addObserver(forName: NSApplication.didResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
