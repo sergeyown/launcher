@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>MeetDeck показывает расписание переговорной из календаря и находит ссылки на онлайн-встречи.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>MeetDeck показывает расписание переговорной из календаря и находит ссылки на онлайн-встречи.</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>zoomus</string>
+		<string>zoommtg</string>
+		<string>msteams</string>
+		<string>trueconf</string>
+	</array>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,19 @@
+name: Build DMG
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+      - name: Build macOS DMG
+        run: ./scripts/build-dmg.sh
+      - name: Build iOS (simulator, check only)
+        run: xcodebuild -project MeetDeck.xcodeproj -scheme MeetDeck -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MeetDeck-dmg
+          path: build/MeetDeck.dmg
